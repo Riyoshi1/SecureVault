@@ -8,49 +8,92 @@
 
 ### 👤 MAHASISWA (USER) — *2026-10-05 16:58:17*
 
-Act as a Senior Full-Stack Developer and Applied Cryptography Expert. I need your help to build a secure web application for my university assignment (group of 4). The main focus of this project is the correct and secure implementation of cryptography algorithms for storing and retrieving user data.
-
-Please provide a complete architecture plan, step-by-step implementation guide, and the necessary code blocks to satisfy all the requirements below.
-
-### TECH STACK RECOMMENDATION
-*   **Frontend:** Next.js (React) with TailwindCSS.
-*   **Backend:** Python (FastAPI or Flask) - *Python is preferred here to easily utilize libraries like PyCryptodome for the required ciphers.*
-*   **Database:** PostgreSQL (e.g., Supabase) for user credentials and metadata, and a local/cloud file system for storing encrypted files.
-
-### CORE FEATURES & REQUIREMENTS
-
-1.  **Authentication System:**
-    *   Users must provide a pair of username and password to log in and access their data.
-    
-2.  **Data Storage & GDPR/UU PDP Compliance:**
-    *   Store user's private data in the database (ensure we identify what constitutes "private data" according to GDPR EU / Indonesia UU PDP, e.g., Full Name, NIK, Date of Birth, Address).
-    *   The system must allow users to upload and store:
-        *   ID card image (JPG/PNG).
-        *   Documents (PDF, DOC, XLS).
-        *   Video files (MP4, etc.).
-
-3.  **Cryptography Implementation (CRITICAL):**
-    *   All stored data (both text data in the DB and uploaded files) MUST be encrypted before saving.
-    *   We must use ALL THREE of these algorithms in the application: AES, RC4, and DES. (For example, we can let the user choose which algorithm to use when uploading, or map different data types to different algorithms).
-    *   **STRICT RULE:** You MUST use a non-ECB operation mode for the block ciphers (AES and DES). Use modes like CBC, CFB, OFB, or CTR. (If using CBC, ensure proper IV handling).
-    *   The user must be able to retrieve and download their data. The system must decrypt the data correctly before presenting it to the user.
-
-4.  **Analysis & Reporting Tooling:**
-    *   I need to write an analysis report comparing the running time and the resulting cipher text of AES, RC4, and DES.
-    *   Please write a specific Python script/function within the backend that can benchmark the encryption and decryption processes.
-    *   The script should simulate downloading/decrypting the data multiple times to measure the average running time for each cipher.
-
-5.  **Quality & Academic Integrity:**
-    *   The code must be completely bug-free.
-    *   Include clear code comments explaining WHY certain technical decisions were made (e.g., why a specific padding was used, why CBC mode was chosen over CTR, how the IV is stored securely). I need these justifications for my final report.
-    *   Do not plagiarize existing GitHub repos; generate original, clean, and modular code.
-
-### YOUR TASK NOW:
-1.  **Phase 1:** Outline the proposed database schema and system architecture.
-2.  **Phase 2:** Provide the backend code (Python) specifically for the encryption/decryption utility functions using AES (CBC/CTR), DES (CBC/CTR), and RC4.
-3.  **Phase 3:** Provide the API route logic for handling the file upload, encrypting it, and saving it, as well as the download/decrypt route.
-4.  **Phase 4:** Provide the benchmark script for the running time analysis.
-
+Act as a Senior Full-Stack Developer and Applied Cryptography Expert. I need your help to build a secure web application for my university assignment (group of 4). The main focus of this project is the correct and secure implementation of cryptography algorithms for storing and retrieving user data.
+
+
+
+Please provide a complete architecture plan, step-by-step implementation guide, and the necessary code blocks to satisfy all the requirements below.
+
+
+
+### TECH STACK RECOMMENDATION
+
+*   **Frontend:** Next.js (React) with TailwindCSS.
+
+*   **Backend:** Python (FastAPI or Flask) - *Python is preferred here to easily utilize libraries like PyCryptodome for the required ciphers.*
+
+*   **Database:** PostgreSQL (e.g., Supabase) for user credentials and metadata, and a local/cloud file system for storing encrypted files.
+
+
+
+### CORE FEATURES & REQUIREMENTS
+
+
+
+1.  **Authentication System:**
+
+    *   Users must provide a pair of username and password to log in and access their data.
+
+    
+
+2.  **Data Storage & GDPR/UU PDP Compliance:**
+
+    *   Store user's private data in the database (ensure we identify what constitutes "private data" according to GDPR EU / Indonesia UU PDP, e.g., Full Name, NIK, Date of Birth, Address).
+
+    *   The system must allow users to upload and store:
+
+        *   ID card image (JPG/PNG).
+
+        *   Documents (PDF, DOC, XLS).
+
+        *   Video files (MP4, etc.).
+
+
+
+3.  **Cryptography Implementation (CRITICAL):**
+
+    *   All stored data (both text data in the DB and uploaded files) MUST be encrypted before saving.
+
+    *   We must use ALL THREE of these algorithms in the application: AES, RC4, and DES. (For example, we can let the user choose which algorithm to use when uploading, or map different data types to different algorithms).
+
+    *   **STRICT RULE:** You MUST use a non-ECB operation mode for the block ciphers (AES and DES). Use modes like CBC, CFB, OFB, or CTR. (If using CBC, ensure proper IV handling).
+
+    *   The user must be able to retrieve and download their data. The system must decrypt the data correctly before presenting it to the user.
+
+
+
+4.  **Analysis & Reporting Tooling:**
+
+    *   I need to write an analysis report comparing the running time and the resulting cipher text of AES, RC4, and DES.
+
+    *   Please write a specific Python script/function within the backend that can benchmark the encryption and decryption processes.
+
+    *   The script should simulate downloading/decrypting the data multiple times to measure the average running time for each cipher.
+
+
+
+5.  **Quality & Academic Integrity:**
+
+    *   The code must be completely bug-free.
+
+    *   Include clear code comments explaining WHY certain technical decisions were made (e.g., why a specific padding was used, why CBC mode was chosen over CTR, how the IV is stored securely). I need these justifications for my final report.
+
+    *   Do not plagiarize existing GitHub repos; generate original, clean, and modular code.
+
+
+
+### YOUR TASK NOW:
+
+1.  **Phase 1:** Outline the proposed database schema and system architecture.
+
+2.  **Phase 2:** Provide the backend code (Python) specifically for the encryption/decryption utility functions using AES (CBC/CTR), DES (CBC/CTR), and RC4.
+
+3.  **Phase 3:** Provide the API route logic for handling the file upload, encrypting it, and saving it, as well as the download/decrypt route.
+
+4.  **Phase 4:** Provide the benchmark script for the running time analysis.
+
+
+
 Let's start with Phase 1 and the Phase 2 crypto utilities.
 
 ---
@@ -701,3 +744,341 @@ ini gk ada, jadika tugasnya perlu mengirimkan hasil percakapan dengan ai apa bil
 
 ---
 
+# TRANSKRIP PERCAKAPAN AI — TUGAS 2 (KEY MANAGEMENT)
+
+**Proyek:** SecureVault — HR e-KYC Vault  
+**Mata Kuliah:** Keamanan Informasi  
+**Lingkungan:** Antigravity IDE  
+**Total Entri:** 21 pesan
+
+---
+
+### 👤 MAHASISWA (USER) — *2026-11-16 13:05:19 WIB*
+
+Act as a Senior Full-Stack Developer and Applied Cryptography Expert. We are continuing our existing project ("SecureVault — HR e-KYC Vault") from Assignment 1 to **Assignment 2: Key Management**.
+
+Before writing any code, **inspect the entire workspace** (`backend/` and `frontend/`) to understand our existing Assignment 1 implementation (FastAPI, SQLAlchemy with SQLite `securevault.db`, PyCryptodome for AES-256-CBC, DES-CBC, and RC4, PBKDF2 + HKDF key derivation in `security.py`, and the Next.js + TailwindCSS frontend).
+
+### CRITICAL RULE: DO NOT BREAK ASSIGNMENT 1
+All existing features from Assignment 1 (Auth, Personal Profile PII encryption, File Upload/Download with AES/DES/RC4, and Benchmark/Hex Inspector) MUST remain 100% functional without regressions. Ensure database schema updates are handled gracefully (e.g., auto-generating RSA keys and wrapped symmetric keys for existing users if they don't have them yet upon login).
+
+---
+
+### ASSIGNMENT 2 REQUIREMENTS & ACADEMIC REFERENCES
+Our lecturer requires us to implement the following 4 features based on **William Stallings "Cryptography and Network Security" (7th Ed, Chapter 9.1 Principles of Public-Key Cryptosystems & Chapter 10.1 Symmetric Key Distribution)** and **OWASP Key Management & Cryptographic Storage Cheat Sheets**:
+
+1. **A user can request to see the private data of other users (including PII text, images, documents, and videos).**
+2. **The requested user (Data Owner) generates a symmetric key to share the data with the requesting user.**
+3. **The symmetric key will be distributed to the requesting user by other means (e.g., Email, WhatsApp, or manual copy-paste), encrypted using asymmetric encryption (RSA).**
+4. **All symmetric keys must be stored securely in the system (Envelope Encryption / Key Wrapping — NEVER store raw plaintext keys in the database).**
+
+---
+
+### DETAILED TECHNICAL ARCHITECTURE TO IMPLEMENT
+
+#### 1. Asymmetric Key Pair (RSA-2048) & Key Wrapping (Stallings Ch 9.1 & OWASP)
+* Create a new module `backend/app/crypto/rsa_cipher.py` using `PyCryptodome` (`Crypto.PublicKey.RSA` and `Crypto.Cipher.PKCS1_OAEP` with SHA-256).
+* Every user must have an **RSA-2048 Key Pair**:
+  * `rsa_public_key` (PEM format): Stored in plaintext in the database so other users/system can use it to encrypt shared symmetric keys.
+  * `rsa_private_key_encrypted`: The user's RSA Private Key MUST NOT be stored in plaintext. Encrypt (wrap) the PEM private key using the user's `AES-256-CBC` key derived from their Master Key (`PBKDF2 -> HKDF`), and store it in the database.
+* **Backward Compatibility:** During registration (`/api/auth/register`), generate this RSA-2048 key pair automatically. During login (`/api/auth/login`), if an existing user from Assignment 1 does not have an RSA key pair yet, automatically generate and store it using their login Master Key so we don't have to delete old accounts.
+
+#### 2. Secure Symmetric Key Storage in the System (Stallings Ch 10.1 KEK vs DEK & OWASP)
+* Currently in Assignment 1, user data/files are encrypted with keys derived directly from the user's password in memory.
+* To satisfy *"The symmetric keys must be stored securely in the system"* and allow sharing:
+  * Create a `StoredSymmetricKey` (or `KeyVault`) table in `models.py` that stores Data Encryption Keys (DEKs) wrapped (encrypted) by a Key Encryption Key (KEK).
+  * When User B (Owner) approves an access request from User A (Requester), User B generates a random 256-bit **Shared Symmetric Key (Session DEK)**.
+  * **System Storage:** This Shared Symmetric Key is encrypted using AES-256-CBC (with User B's KEK / Master Key and/or a system-level KEK from `.env` + HMAC-SHA256) and stored securely in the `access_requests` / `shared_keys` table in SQLite. Show the wrapped key hex in the UI so we can prove to the lecturer that the symmetric key is stored encrypted in the DB.
+  * **Shared Data Re-encryption (or Shared Vault):** When User B approves the request, decrypt User B's private PII data and their uploaded files (images, documents, videos), and create a shared encrypted snapshot/package encrypted with this newly generated **Shared Symmetric Key (AES-256-CBC)** (or re-encrypt the file keys with this Shared Symmetric Key) so User A will be able to decrypt both the PII and the files using ONLY the Shared Symmetric Key they receive!
+
+#### 3. Asymmetric Encryption for Key Distribution ("By Other Means" — WA / Email)
+* When User B approves User A's request:
+  1. Take the generated 32-byte `Shared Symmetric Key`.
+  2. Encrypt it using **RSA-OAEP** with **User A's RSA Public Key** (`rsa_public_key`).
+  3. Encode the resulting RSA ciphertext as a clean **Base64 string** (this is the "Encrypted Key Token").
+  4. Provide Out-of-Band distribution buttons on User B's Frontend UI:
+     * **Copy Encrypted Key (Base64)** button.
+     * **Send via WhatsApp** button (`https://wa.me/?text=...` pre-filled with a message and the Base64 RSA-encrypted key).
+     * **Send via Email** button (`mailto:?subject=...&body=...` pre-filled with the Base64 RSA-encrypted key).
+     * **Download `.key` File** button.
+
+#### 4. Decryption & Viewing by the Requesting User
+* User A goes to the **"Shared With Me / Access Requests"** page and selects the approved request from User B.
+* User A pastes the **RSA-Encrypted Symmetric Key (Base64)** that they received via WhatsApp/Email into an input box and clicks **"Decrypt & View Data"**.
+* Backend workflow (`/api/sharing/access-shared-data`):
+  1. Decrypt User A's `rsa_private_key_encrypted` using User A's current session Master Key.
+  2. Use User A's RSA Private Key (`PKCS1_OAEP`) to decrypt the pasted Base64 string -> recovering the 32-byte `Shared Symmetric Key`.
+  3. Use that `Shared Symmetric Key` to decrypt User B's shared PII (Full Name, NIK, DOB, Address) and allow User A to preview/download User B's shared files (ID card images, PDF/DOC documents, MP4 videos) using that same key!
+  4. If User A tampers with the pasted RSA ciphertext key, return a clear cryptographic error (e.g., `RSA-OAEP Decryption Failed: Invalid Key or Corrupted Ciphertext`).
+
+---
+
+### FRONTEND UI UPDATES (Next.js + TailwindCSS)
+Add two clear, intuitive navigation menus/tabs in the Dashboard:
+1. **"Key Management & Sharing" (`/dashboard/sharing` or similar):**
+   * **Section A — My Cryptographic Key Vault:** Displays the logged-in user's RSA-2048 Public Key (PEM), their Encrypted RSA Private Key (Hex preview stored in DB), and a list of Wrapped Symmetric Keys stored in the database (to show the lecturer during the demo).
+   * **Section B — Directory & Request Access:** Lists other registered users in the system with a **"Request Private Data Access"** button (with an optional reason/note field, e.g., "HR Background Check Verification").
+   * **Section C — Incoming Requests (Data Owner View):** Lists pending requests from other users. Clicking **"Approve & Generate Key"** generates the symmetric key, wraps it in the DB, encrypts it with the requester's RSA Public Key, and displays a modal/card with the **RSA-Encrypted Key (Base64)** + **Share to WhatsApp**, **Share via Email**, and **Copy** buttons.
+   * **Section D — Outgoing Requests / Shared With Me (Requester View):** Lists requests I sent. For `APPROVED` requests, show an input field: *"Paste RSA-Encrypted Symmetric Key (from WA/Email)"* and a **"Unlock Private Data & Files"** button. Once unlocked, display User B's decrypted PII card and a table of User B's files (images, documents, videos) with working **Decrypt & Download / Preview** buttons!
+
+---
+
+### DOCUMENTATION & ACADEMIC REPORT FOR ASSIGNMENT 2
+Just like in Assignment 1, create:
+1. Update `README.md` to include **Assignment 2: Key Management** (mapping to Stallings Ch 9.1 & 10.1 and OWASP Key Management Cheat Sheet).
+2. Create `LAPORAN_TUGAS_2_KI.md` (in Indonesian) explaining:
+   * How Key Hierarchy (KEK vs DEK) and Envelope Encryption work in our system.
+   * Why RSA-2048 with OAEP padding is used to wrap the symmetric key for distribution over untrusted channels (WhatsApp/Email).
+   * Step-by-step Demo Guide for the lecturer (User A & User B simulation).
+
+Please execute this systematically:
+1. Inspect the existing codebase first.
+2. Update Backend (`rsa_cipher.py`, `models.py`, `schemas.py`, `routes/sharing.py`, `main.py`).
+3. Update Frontend (API client, Navbar/Sidebar, Sharing & Key Management pages).
+4. Run an end-to-end verification test script simulating User A requesting User B's data, User B approving & generating the RSA-wrapped key, and User A decrypting User B's PII and files.
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:05:52 WIB*
+
+Inspection done. Now the backend: RSA module first.
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:06:26 WIB*
+
+Models + migration:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:06:44 WIB*
+
+Security helpers (KEK + DEK sub-keys):
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:07:01 WIB*
+
+Schemas and the sharing router:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:08:09 WIB*
+
+Now the end-to-end verification script:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:09:08 WIB*
+
+While that runs, the frontend API client and nav:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:11:20 WIB*
+
+The sandbox blocks the local loopback socket asyncio needs, so I'll run the test outside it:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:12:07 WIB*
+
+PKCS#7 adds a full padding block to a 32-byte key, so the size is 96 bytes, not 80. Fixing the test and the UI label:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:12:31 WIB*
+
+All 34 backend checks pass. Now the frontend type-check:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:13:38 WIB*
+
+Meanwhile, the docs. README update:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:14:05 WIB*
+
+Real bug caught — fixing (the Google Fonts error is just the sandbox having no network):
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:14:33 WIB*
+
+Writing the Indonesian report while the build runs:
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:15:28 WIB*
+
+Assignment 2 is built. The end-to-end script passes all 34 checks, including the Assignment 1 regression checks, and the frontend production build succeeds. I haven't clicked through the new pages in a browser yet.
+
+**How it works**
+- **RSA keys:** every user now has an RSA-2048 key pair. The public key is stored as plain PEM; the private key is stored encrypted with the user's AES-256-CBC key (derived from their password). New users get keys at register. Assignment 1 users get them automatically on their next login, so old accounts don't need to be deleted.
+- **Database upgrade:** on startup, the two new RSA columns are added to the existing `users` table. Existing data and files are left untouched.
+- **Approving a request:** when the data owner approves, the server generates a random 256-bit shared key and:
+  - decrypts the owner's profile data and files (whether they were AES, DES or RC4) and re-encrypts a copy with AES-256-CBC under the shared key;
+  - stores the shared key only in encrypted form (96 bytes), wrapped by a key derived from the owner's password;
+  - encrypts the shared key with the requester's RSA public key (OAEP, SHA-256) and returns it as a Base64 token.
+- **Out-of-band delivery:** the requester's own request list deliberately does not include the token, so it really has to arrive via WhatsApp, Email, copy-paste or the `.key` file.
+- **Unlocking:** the requester pastes the token, the server opens their private key using their login session and recovers the shared key. They then see the owner's profile and can preview or download the images, PDFs and videos. A token altered by even one bit gets the error `RSA-OAEP Decryption Failed: Invalid Key or Corrupted Ciphertext`.
+
+**Additions you didn't ask for**
+- A **Deny** button for incoming requests.
+- A **Revoke** button: it deletes the shared copy and the stored shared key, so any token already sent becomes useless.
+- A key-to-request check, so a token issued for a different request is rejected.
+
+**What the test covers:** a migrated legacy user logging in, both users' flows, all three original algorithms round-tripping through sharing, a tampered token, a third user being blocked, and revoke. While testing I found and fixed two bugs: a frontend syntax error, and a wrong size label (the stored shared key is 96 bytes, not 80, because of padding).
+
+**Files changed**
+- **New backend:** [rsa_cipher.py](file:///D:/SecureVault/backend/app/crypto/rsa_cipher.py) and [sharing.py](file:///D:/SecureVault/backend/app/routes/sharing.py).
+- **Updated backend:** [models.py](file:///D:/SecureVault/backend/app/models.py), [database.py](file:///D:/SecureVault/backend/app/database.py), [security.py](file:///D:/SecureVault/backend/app/utils/security.py), [auth.py](file:///D:/SecureVault/backend/app/routes/auth.py), [schemas.py](file:///D:/SecureVault/backend/app/schemas.py) and [main.py](file:///D:/SecureVault/backend/app/main.py).
+- **Frontend:** [sharing/page.tsx](file:///D:/SecureVault/frontend/app/dashboard/sharing/page.tsx) has Sections A–D and the WhatsApp/Email/Copy/`.key` popup. The paste-and-unlock part is in [OutgoingRequests.tsx](file:///D:/SecureVault/frontend/app/dashboard/sharing/OutgoingRequests.tsx), and it is also shown on its own **Shared With Me** page, [shared/page.tsx](file:///D:/SecureVault/frontend/app/dashboard/shared/page.tsx). Two new sidebar items link to these pages; [api.ts](file:///D:/SecureVault/frontend/app/lib/api.ts) has the new API calls.
+- **Test:** [e2e_assignment2.py](file:///D:/SecureVault/backend/tests/e2e_assignment2.py), run with `python tests/e2e_assignment2.py` from `backend/`. It uses a temporary database.
+- **Docs:** [README.md](file:///D:/SecureVault/README.md) has a new Assignment 2 section, and [LAPORAN_TUGAS_2_KI.md](file:///D:/SecureVault/LAPORAN_TUGAS_2_KI.md) covers the key hierarchy, why RSA-OAEP is used, and a 10-step demo guide for the lecturer.
+
+**Before the demo**
+- The tests ran with `D:\miniconda\python.exe`, the only Python here that had the dependencies. They also had to run outside the sandbox, because the sandbox blocks the local socket the test framework needs. I ran `npm install` in `frontend/` to do the build.
+- Set `SERVER_SECRET` in `backend/.env`. Without it, every server restart logs everyone out, which would interrupt a two-browser demo.
+- The shared data is a snapshot taken at approval time: if the owner edits their profile or files later, the requester needs a new approval to see the changes.
+
+---
+
+### 👤 MAHASISWA (USER) — *2026-11-16 13:18:21 WIB*
+
+Jalankan aplikasi agar bisa melihat pembaruan
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-16 13:19:17 WIB*
+
+Berikut adalah panduan lengkap cara menjalankan backend dan frontend **SecureVault** di komputer Anda untuk melihat seluruh pembaruan fitur **Assignment 2 (Key Management)**.
+
+Buka **2 jendela terminal / PowerShell**:
+
+---
+
+### Terminal 1: Menjalankan Backend (FastAPI — Port `8000`)
+
+1. Pindah ke direktori `backend`:
+   ```powershell
+   cd D:\SecureVault\backend
+   ```
+2. Pastikan file `.env` sudah ada (jika belum, salin dari `.env.example`):
+   ```powershell
+   copy .env.example .env
+   ```
+3. Jalankan server Uvicorn menggunakan environment Python Anda (misalnya Anaconda / Miniconda):
+   ```powershell
+   D:\miniconda\python.exe -m uvicorn app.main:app --reload --port 8000
+   ```
+   *(Atau cukup `python -m uvicorn app.main:app --reload --port 8000` jika Python/Conda sudah aktif di terminal Anda)*.
+4. **Backend berjalan di:**
+   - URL API: `http://localhost:8000`
+   - Dokumentasi Swagger UI: `http://localhost:8000/docs` (Di sini Anda bisa melihat endpoint baru `/api/sharing/*`)
+
+---
+
+### Terminal 2: Menjalankan Frontend (Next.js — Port `3000`)
+
+1. Buka terminal baru lalu pindah ke direktori `frontend`:
+   ```powershell
+   cd D:\SecureVault\frontend
+   ```
+2. Jalankan development server:
+   ```powershell
+   npm run dev
+   ```
+3. **Frontend berjalan di:**
+   - Web App: `http://localhost:3000`
+
+---
+
+### Cara Menguji & Melihat Fitur Baru (Assignment 2) di Browser:
+
+Untuk mendemokan skenario **User A (Requester)** dan **User B (Data Owner)**:
+
+1. **Buka 2 jendela browser:**
+   - Jendela 1 (Browser Biasa): Register/Login sebagai `user_b` (Pemilik Data).
+   - Jendela 2 (Browser Incognito / Private): Register/Login sebagai `user_a` (Peminta Akses).
+
+2. **Pada Jendela `user_b` (Pemilik Data):**
+   - Buka menu **Personal Profile** dan simpan data PII (Nama, NIK, dsb.).
+   - Buka menu **Upload** dan unggah berkas (gambar, PDF, atau MP4).
+
+3. **Pada Jendela `user_a` (Peminta Akses):**
+   - Buka menu sidebar baru: **"🔑 Key Management & Sharing"**.
+   - Pada **Section A (My Cryptographic Key Vault)**: Anda dapat melihat *RSA-2048 Public Key (PEM)* dan *Encrypted RSA Private Key (Hex)* milik User A.
+   - Pada **Section B (Directory & Request Access)**: Cari `user_b`, ketik alasan (misal: `"HR Background Check"`), lalu klik **"Request Private Data Access"**.
+
+4. **Kembali ke Jendela `user_b` (Pemilik Data):**
+   - Buka menu **"🔑 Key Management & Sharing"** → **Section C (Incoming Requests)**.
+   - Klik **"✅ Approve & Generate Key"**.
+   - Akan muncul modal berisi **RSA-Encrypted Key (Base64)** beserta tombol:
+     - **📋 Copy Encrypted Key (Base64)**
+     - **💬 Send via WhatsApp** (`wa.me`)
+     - **✉️ Send via Email** (`mailto:`)
+     - **⬇️ Download .key File**
+   - Di **Section A**, Anda dan dosen dapat melihat **Wrapped Symmetric Key (96-byte Hex)** yang tersimpan di database (`stored_symmetric_keys`).
+
+5. **Di Jendela `user_a` (Peminta Akses):**
+   - Buka menu **"📨 Shared With Me"** (atau Section D).
+   - Tempel (*paste*) token Base64 yang diterima dari User B.
+   - Klik **"🔓 Unlock Private Data & Files"**.
+   - Data PII milik User B akan terbuka terdekripsi, beserta daftar berkasnya yang bisa di-**Preview** dan di-**Decrypt & Download**.
+   - *(Uji Negatif)*: Coba ubah 1 karakter pada Base64 tersebut, sistem akan menampilkan pesan error proteksi integritas: `RSA-OAEP Decryption Failed: Invalid Key or Corrupted Ciphertext`.
+
+---
+
+### 👤 MAHASISWA (USER) — *2026-11-18 19:45:21 WIB*
+
+Ini database make sqlite kah?
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-18 19:45:21 WIB*
+
+Ya, benar. Aplikasi ini menggunakan **SQLite**.
+
+Detail konfigurasinya:
+- **File database:** `securevault.db` (otomatis dibuat di dalam folder `backend/` saat server dijalankan).
+- **Konfigurasi:** Di [config.py](file:///D:/SecureVault/backend/app/config.py), nilai default `DATABASE_URL` adalah `sqlite+aiosqlite:///./securevault.db`.
+- **Driver:** Di [database.py](file:///D:/SecureVault/backend/app/database.py), URL tersebut dikonversi ke `sqlite://` agar SQLAlchemy menggunakan driver `sqlite3` bawaan Python.
+
+Jika ingin memeriksa isi tabelnya secara langsung (misalnya untuk membuktikan ke dosen bahwa kunci tersimpan dalam bentuk terenkripsi di tabel `users` dan `stored_symmetric_keys`), Anda bisa membuka file `backend/securevault.db` menggunakan **DB Browser for SQLite** atau ekstensi SQLite di VS Code.
+
+---
+
+### 👤 MAHASISWA (USER) — *2026-11-18 20:03:46 WIB*
+
+Apa maksud dari backend stateless ini men, apakah data tidak bisa disimoan 24 jam dan kalau kita close server datanya ilang?
+
+---
+
+### 🤖 AI ASSISTANT (ANTIGRAVITY) — *2026-11-18 20:03:46 WIB*
+
+**Tidak, datanya tidak hilang** kalau server ditutup atau di-restart, dan tentu bisa disimpan selamanya (lebih dari 24 jam).
+
+Berikut perbedaannya:
+
+### 1. Penyimpanan Data (Tetap Permanen)
+Semua data—akun user, PII terenkripsi, file yang diunggah (`backend/encrypted_files/`), kunci RSA, *wrapped symmetric keys*, hingga *access requests*—disimpan secara permanen di disk pada database SQLite (`backend/securevault.db`). Jadi kalau server dimatikan lalu dinyalakan lagi, **semua data tetap ada**.
+
+### 2. Maksud "Backend Stateless" (Hanya Soal Sesi Login)
+Istilah *stateless* di [security.py](file:///D:/SecureVault/backend/app/utils/security.py) maksudnya adalah **server tidak menyimpan status sesi login atau *Master Key* user di memori (RAM) server**:
+- Saat Anda login, *Master Key* Anda dienkripsi dan dimasukkan ke dalam **JWT token** yang disimpan di browser.
+- Setiap kali browser mengirim request, JWT tersebut dikirim balik ke server untuk dibuka sementara di memori, lalu dibuang lagi setelah request selesai.
+
+**Efeknya jika server di-restart:**
+- Jika Anda **belum** membuat file `backend/.env` dengan nilai `SERVER_SECRET` yang tetap, [config.py](file:///D:/SecureVault/backend/app/config.py) akan membuat `SERVER_SECRET` acak baru setiap kali server menyala. Akibatnya, Anda hanya perlu **login ulang** di browser, tetapi **semua data & file Anda tetap aman dan utuh**.
+- Jika `SERVER_SECRET` sudah diset tetap di `backend/.env`, sesi login pun tetap berlaku (selama belum melewati batas waktu `JWT_EXPIRE_MINUTES`, default 60 menit).
+
+---
+
+### 👤 MAHASISWA (USER) — *2026-11-30 21:00:06 WIB*
+
+Tolong salin seluruh percakapan kita di sesi ini secara lengkap (mulai dari prompt pertama hingga terakhir) ke dalam sebuah file baru bernama percakapan-antigravity.md di folder proyek ini.
+
+---
