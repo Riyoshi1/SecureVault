@@ -34,10 +34,42 @@ Laporan lengkap: [`LAPORAN_TUGAS_2_KI.md`](LAPORAN_TUGAS_2_KI.md)
 
 **Kompatibilitas Tugas 1:** kolom RSA ditambahkan otomatis via `ALTER TABLE` saat startup (`database.py::_migrate_assignment2`), dan user lama mendapat pasangan kunci RSA otomatis saat login berikutnya. Data & file Tugas 1 tidak diubah.
 
-**Verifikasi E2E** (34 pemeriksaan, termasuk regresi Tugas 1, token yang dimanipulasi, pihak ketiga, dan revoke):
+**Verifikasi E2E Tugas 2** (34 pemeriksaan, termasuk regresi Tugas 1, token yang dimanipulasi, pihak ketiga, dan revoke):
 ```powershell
 cd backend
 python tests/e2e_assignment2.py
+```
+
+---
+
+## ✍️ Tugas 3 — Digital Signature PDF (X.509 v3 + CMS/PKCS#7 + RSASSA-PKCS1-v1_5)
+
+Penandatanganan dan verifikasi dokumen PDF berstandar **ISO 32000** (`SubFilter: /adbe.pkcs7.detached`) sehingga kompatibel dengan pembaca PDF pihak ketiga (Adobe Reader, `pdfsig`/Poppler), dengan seluruh logika DER, X.509, CMS, dan padding RSA ditulis sendiri.
+
+| Komponen | Lokasi | Peran & Detail Implementasi |
+| :--- | :--- | :--- |
+| **ASN.1 DER Encoder & Parser** | `app/crypto/der.py` | Encoder/parser TLV (`SEQUENCE`, `SET OF` terurut kanonis, `INTEGER`, `OID`, `BIT STRING`, `OCTET STRING`, `UTCTime`, *context-specific tags*). Dipakai oleh `x509_selfsigned.py`, `pdf_signer.py`, dan `pdf_verifier.py`. |
+| **RSA Signing Primitive** | `app/crypto/rsa_sign.py` | RSASSA-PKCS1-v1_5 + SHA-256 (`EMSA-PKCS1-v1_5`, operasi $s = m^d \bmod n$ & $m' = s^e \bmod n$), penolakan kunci $< 2048$ bit, dan perbandingan blok penuh konstan-waktu (*Bleichenbacher-safe*). |
+| **X.509 v3 Self-Signed** | `app/crypto/x509_selfsigned.py` | Pembentukan & parsing sertifikat X.509 v3 (CN = `username`, masa berlaku 730 hari, `BasicConstraints CA=false`, `KeyUsage digitalSignature + nonRepudiation`) serta verifikasi *self-signature*. |
+| **PDF Signer** | `app/crypto/pdf_signer.py` | `pypdf` hanya untuk *incremental update* field `/Sig`; perhitungan `/ByteRange`, digest `SHA-256`, atribut bertanda tangan (`contentType`, `signingTime`, `messageDigest`), dan struktur CMS `SignedData` (DER) dibangun sendiri. |
+| **PDF Verifier** | `app/crypto/pdf_verifier.py` | Verifikasi 5 lapis per tanda tangan: integritas `ByteRange` & `SHA-256`, verifikasi RSA atas `signedAttrs`, validitas sertifikat & masa berlaku, cakupan seluruh dokumen / deteksi revisi (`later_revision`), serta pencocokan *fingerprint* `cert_sha256` terhadap pengguna terdaftar. |
+| **Signing API & Key Wrapping** | `app/routes/signing.py` | Kunci privat tanda tangan dibungkus dengan `AES-256-CBC + HMAC-SHA256` menggunakan kunci turunan `HKDF` terpisah (`derive_signing_wrap_keys` di `app/utils/security.py`). Penandatanganan **wajib konfirmasi password**; PDF bertanda tangan disimpan terenkripsi sebagai berkas baru (`*_signed.pdf`). |
+| **Frontend UI** | `frontend/app/dashboard/digital_signature/page.tsx` | Halaman **Digital Signature** di sidebar dashboard: manajemen identitas & unduh sertifikat `.pem`, pencarian sertifikat publik pengguna lain, penandatanganan & verifikasi PDF tersimpan, serta verifikasi PDF unggahan eksternal. |
+
+**Endpoint Tugas 3** (`app/routes/signing.py`, semua di bawah `/api/signing`):
+* `GET /identity` — melihat/membangkitkan identitas sertifikat X.509 milik user
+* `GET /certificate/{username}` — mengambil sertifikat publik milik pengguna lain
+* `POST /sign/{file_id}` — menandatangani PDF tersimpan (memerlukan konfirmasi `password`) → berkas baru terenkripsi
+* `POST /verify-file/{file_id}` — memverifikasi tanda tangan PDF tersimpan milik sendiri
+* `POST /verify` — memverifikasi berkas PDF yang diunggah dari luar
+
+**Kompatibilitas Tugas 1 & 2:** kolom tanda tangan (`sign_public_key`, `sign_private_key_encrypted`, `sign_cert_pem`, `sign_cert_sha256`) ditambahkan otomatis via `ALTER TABLE` saat startup (`database.py::_migrate_assignment3`), dan user lama otomatis memperoleh pasangan kunci & sertifikat saat login atau membuka menu Digital Signature.
+
+**Verifikasi Unit & E2E Tugas 3:**
+```powershell
+cd backend
+python tests/test_pdf_signature.py
+python tests/e2e_assignment3.py
 ```
 
 ---
@@ -51,11 +83,6 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 * Dokumentasi Swagger UI interaktif dapat diakses di: `http://localhost:8000/docs`
-* Untuk menjalankan skrip benchmark langsung melalui terminal (CLI):
-  ```powershell
-  cd backend
-  python -m app.benchmark
-  ```
 
 ### 2. Menjalankan Frontend (Next.js + TailwindCSS — Port `3000`)
 Buka terminal baru:

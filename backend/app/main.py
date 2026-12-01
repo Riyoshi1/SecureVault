@@ -2,18 +2,17 @@
 SecureVault - Main Application Entry Point
 
 A secure data storage application demonstrating:
-- AES-256-CBC encryption for sensitive PII data
-- DES-CBC and RC4 encryption for file storage
-- PBKDF2 + HKDF key derivation
-- Encrypt-then-MAC integrity protection
-- GDPR/UU PDP compliant encrypted data storage
+- AES-256-CBC, DES-CBC, and RC4 encryption for PII & files (Assignment 1)
+- PBKDF2 + HKDF key derivation & Encrypt-then-MAC integrity protection
+- RSA-2048-OAEP + Envelope Encryption key management & sharing (Assignment 2)
+- PDF Digital Signature with X.509 v3 self-signed cert & CMS/PKCS#7 (Assignment 3)
 """
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import init_db
 from app.config import settings
-from app.routes import auth, data, files, sharing
+from app.routes import auth, data, files, sharing, signing
 import os
 
 @asynccontextmanager
@@ -26,7 +25,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="SecureVault API",
-    description="Secure encrypted data storage with AES, DES, and RC4",
+    description="Secure encrypted data storage with AES, DES, RC4, RSA-2048-OAEP Key Management, and PDF Digital Signatures",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -63,21 +62,8 @@ app.include_router(auth.router)
 app.include_router(data.router)
 app.include_router(files.router)
 app.include_router(sharing.router)  # Assignment 2: Key Management & Sharing
+app.include_router(signing.router)  # Assignment 3: PDF Digital Signature
 
 @app.get("/")
 async def root():
     return {"message": "SecureVault API is running", "docs": "/docs"}
-
-# Add benchmark route
-from app.benchmark import run_benchmark, inspect_ciphers
-from app.schemas import BenchmarkRequest, BenchmarkResponse, CipherInspectRequest, CipherInspectResponse
-from fastapi import Body
-
-@app.post("/api/benchmark/run", response_model=BenchmarkResponse)
-async def benchmark_endpoint(req: BenchmarkRequest = Body(default=BenchmarkRequest())):
-    results = run_benchmark(data_size_kb=req.data_size_kb, iterations=req.iterations)
-    return BenchmarkResponse(results=results)
-
-@app.post("/api/benchmark/inspect", response_model=CipherInspectResponse)
-async def inspect_endpoint(req: CipherInspectRequest = Body(default=CipherInspectRequest())):
-    return inspect_ciphers(req.plaintext)

@@ -99,6 +99,9 @@ async def register(user_data: UserRegister, db: AsyncSession = Depends(get_db)):
     master_key = derive_master_key(user_data.password, new_user.encryption_salt)
     # Assignment 2: every new user gets an RSA-2048 key pair (private key wrapped)
     await ensure_rsa_keys(new_user, derive_algorithm_keys(master_key), db)
+    # Assignment 3: every new user gets a signing key pair + X.509 self-signed certificate
+    from app.routes.signing import ensure_signing_identity
+    await ensure_signing_identity(new_user, master_key, db)
     access_token = create_access_token(new_user.id, master_key)
     
     return {"access_token": access_token, "token_type": "bearer"}
@@ -131,7 +134,11 @@ async def login(
     # Assignment 2 backward compatibility: Assignment-1 users get an RSA key pair
     # generated on their first login (wrapped with their own Master-Key-derived AES key).
     await ensure_rsa_keys(user, derive_algorithm_keys(master_key), db)
-    
+
+    # Assignment 3 backward compatibility: existing users get a signing key pair + X.509 cert
+    from app.routes.signing import ensure_signing_identity
+    await ensure_signing_identity(user, master_key, db)
+
     # Create the JWT access token carrying the user id and encrypted master key.
     # The master key is encrypted inside the JWT using Fernet (see security.py).
     access_token = create_access_token(user.id, master_key)

@@ -67,7 +67,6 @@ with TestClient(app) as c:
         check(r.status_code == 200, f"Upload {name} with {alg}")
         fid = r.json()["id"]
         check(c.get(f"/api/files/download/{fid}", headers=H(tb)).content == data, f"Download {name} round-trip")
-    check(c.post("/api/benchmark/inspect", json={"plaintext": "x"}).status_code == 200, "Hex inspector works")
 
     print("== 3. Alice requests Bob's data ==")
     users = c.get("/api/sharing/users", headers=H(ta)).json()

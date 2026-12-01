@@ -192,3 +192,20 @@ def derive_shared_dek_keys(shared_key: bytes) -> dict:
 def key_fingerprint(key: bytes) -> str:
     """Non-reversible fingerprint of a 256-bit random key (first 16 bytes of SHA-256)."""
     return hashlib.sha256(b"securevault-fp" + key).hexdigest()[:32]
+
+
+# =====================================================================
+# Assignment 3 — PDF Digital Signature key-wrapping helper
+# =====================================================================
+
+def derive_signing_wrap_keys(master_key: bytes) -> dict:
+    """
+    Derive wrapping keys (AES-256-CBC + HMAC-SHA256) for the user's PDF
+    signing RSA private key using separate HKDF contexts (key separation).
+    """
+    return {
+        "aes_key": HKDF(master=master_key, key_len=32, salt=b"", hashmod=SHA256,
+                        context=b"securevault-signing-wrap-aes"),
+        "hmac_key": HKDF(master=master_key, key_len=32, salt=b"", hashmod=SHA256,
+                         context=b"securevault-signing-wrap-hmac"),
+    }

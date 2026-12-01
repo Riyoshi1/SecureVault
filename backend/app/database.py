@@ -55,6 +55,7 @@ async def init_db():
     import app.models  # noqa: F401 - ensure models are registered on Base.metadata
     Base.metadata.create_all(bind=engine)
     _migrate_assignment2()
+    _migrate_assignment3()
 
 
 def _migrate_assignment2():
@@ -70,6 +71,25 @@ def _migrate_assignment2():
             conn.execute(text("ALTER TABLE users ADD COLUMN rsa_public_key TEXT"))
         if "rsa_private_key_encrypted" not in cols:
             conn.execute(text("ALTER TABLE users ADD COLUMN rsa_private_key_encrypted BLOB"))
+
+
+def _migrate_assignment3():
+    """
+    Graceful schema upgrade for Assignment-1/2 databases: add PDF signing key pair
+    and X.509 certificate columns to `users` if missing.
+    """
+    from sqlalchemy import inspect, text
+    cols = {c["name"] for c in inspect(engine).get_columns("users")}
+    with engine.begin() as conn:
+        if "sign_public_key" not in cols:
+            conn.execute(text("ALTER TABLE users ADD COLUMN sign_public_key TEXT"))
+        if "sign_private_key_encrypted" not in cols:
+            conn.execute(text("ALTER TABLE users ADD COLUMN sign_private_key_encrypted BLOB"))
+        if "sign_cert_pem" not in cols:
+            conn.execute(text("ALTER TABLE users ADD COLUMN sign_cert_pem TEXT"))
+        if "sign_cert_sha256" not in cols:
+            conn.execute(text("ALTER TABLE users ADD COLUMN sign_cert_sha256 VARCHAR(64)"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_users_sign_cert_sha256 ON users (sign_cert_sha256)"))
 
 
 async def get_db():

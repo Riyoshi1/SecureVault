@@ -90,49 +90,6 @@ class FileListResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     files: List[FileUploadResponse]
 
-# Benchmark
-class BenchmarkRequest(BaseModel):
-    data_size_kb: int = 100
-    iterations: int = 10
-
-class BenchmarkResultItem(BaseModel):
-    algorithm: str
-    encrypt_avg_ms: float
-    decrypt_avg_ms: float
-    encrypt_total_ms: float
-    decrypt_total_ms: float
-    data_size_bytes: int
-    iterations: int
-    ciphertext_size_bytes: int
-
-class BenchmarkResponse(BaseModel):
-    results: List[BenchmarkResultItem]
-
-class CipherInspectRequest(BaseModel):
-    plaintext: str = "Rahasia Negara - Kuliah Keamanan Informasi 2026"
-
-class CipherInspectItem(BaseModel):
-    algorithm: str
-    mode: str
-    block_size_bits: int
-    key_size_bits: int
-    plaintext_size_bytes: int
-    total_output_bytes: int
-    iv_or_nonce_hex: str
-    iv_or_nonce_bytes: int
-    ciphertext_hex: str
-    ciphertext_bytes: int
-    padding_bytes: int
-    hmac_hex: str
-    hmac_bytes: int
-    encrypt_time_ms: float
-    decrypt_time_ms: float
-
-class CipherInspectResponse(BaseModel):
-    plaintext: str
-    plaintext_hex: str
-    items: List[CipherInspectItem]
-
 
 # =====================================================================
 # Assignment 2 — Key Management & Sharing
@@ -187,3 +144,19 @@ class SharedDataResponse(BaseModel):
     key_fingerprint: str
     pii: PrivateDataResponse
     files: List[SharedFileItem]
+
+
+# =====================================================================
+# Assignment 3 — PDF Digital Signature
+# =====================================================================
+class SignRequest(BaseModel):
+    password: str
+    reason: str = "Persetujuan dokumen"
+
+    @field_validator("reason")
+    @classmethod
+    def validate_reason(cls, v: str) -> str:
+        v = v.strip()
+        if len(v) > 200:
+            raise ValueError("Alasan tanda tangan maksimal 200 karakter")
+        return v or "Persetujuan dokumen"

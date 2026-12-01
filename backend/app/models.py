@@ -13,6 +13,11 @@ class User(Base):
     # --- Assignment 2: RSA-2048 key pair ---
     rsa_public_key = Column(TEXT, nullable=True)               # PEM, plaintext (public)
     rsa_private_key_encrypted = Column(LargeBinary, nullable=True)  # AES-256-CBC+HMAC wrapped PEM
+    # --- Assignment 3: PDF Digital Signature (RSA-2048 + X.509 v3 self-signed) ---
+    sign_public_key = Column(TEXT, nullable=True)              # PEM, plaintext (public)
+    sign_private_key_encrypted = Column(LargeBinary, nullable=True)  # AES-256-CBC+HMAC wrapped PEM
+    sign_cert_pem = Column(TEXT, nullable=True)                # X.509 v3 self-signed cert (PEM)
+    sign_cert_sha256 = Column(String(64), nullable=True, index=True)  # Cert fingerprint
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
