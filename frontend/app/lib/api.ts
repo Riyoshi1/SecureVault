@@ -120,24 +120,6 @@ export const api = {
     });
     return handleResponse(res);
   },
-  
-  runBenchmark: async (data: any) => {
-    const res = await fetch(`${API_BASE}/api/benchmark/run`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    return handleResponse(res);
-  },
-
-  inspectCiphers: async (plaintext: string) => {
-    const res = await fetch(`${API_BASE}/api/benchmark/inspect`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plaintext }),
-    });
-    return handleResponse(res);
-  },
 
   // ===== Assignment 2: Key Management & Sharing =====
   getMyKeys: async () => {
@@ -196,5 +178,46 @@ export const api = {
     });
     if (!res.ok) await handleResponse(res);
     return res.blob();
-  }
+  },
+
+  // ===== Assignment 3: Digital Signature (PDF) =====
+  signingIdentity: async () => {
+    const res = await fetch(`${API_BASE}/api/signing/identity`, { headers: getHeaders() });
+    return handleResponse(res);
+  },
+
+  signingCertificate: async (username: string) => {
+    const res = await fetch(`${API_BASE}/api/signing/certificate/${encodeURIComponent(username)}`, {
+      headers: getHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  signPdf: async (fileId: string, password: string, reason: string) => {
+    const res = await fetch(`${API_BASE}/api/signing/sign/${fileId}`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify({ password, reason }),
+    });
+    return handleResponse(res);
+  },
+
+  verifyStoredPdf: async (fileId: string) => {
+    const res = await fetch(`${API_BASE}/api/signing/verify-file/${fileId}`, {
+      method: 'POST',
+      headers: getHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  verifyPdfUpload: async (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${API_BASE}/api/signing/verify`, {
+      method: 'POST',
+      headers: getHeaders(true),
+      body: formData,
+    });
+    return handleResponse(res);
+  },
 };

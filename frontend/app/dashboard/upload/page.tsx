@@ -185,7 +185,7 @@ export default function Upload() {
                 />
                 <span className="font-semibold text-yellow-400">DES-CBC</span>
               </div>
-              <p className="text-xs text-slate-400 pl-7">Legacy 56-bit encryption. Included for academic and benchmark purposes.</p>
+              <p className="text-xs text-slate-400 pl-7">Legacy 56-bit encryption. Included for academic comparison purposes.</p>
             </label>
 
             <label className={`block cursor-pointer rounded-xl border p-4 transition-colors ${

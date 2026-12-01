@@ -150,6 +150,14 @@ export default function Dashboard() {
                       {new Date(file.created_at).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right space-x-3">
+                      {file.original_filename.toLowerCase().endsWith('.pdf') && (
+                        <Link
+                          href={`/dashboard/digital_signature?file=${file.id}`}
+                          className="text-emerald-400 hover:text-emerald-300 font-medium"
+                        >
+                          Sign / Verify
+                        </Link>
+                      )}
                       <button 
                         onClick={() => handleDownload(file.id, file.original_filename)}
                         className="text-primary-400 hover:text-primary-300 font-medium"
